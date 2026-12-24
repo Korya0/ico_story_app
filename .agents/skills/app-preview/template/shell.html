@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+/* Fixed look for every project: do not change per project. */
+:root{color-scheme:dark;--bg:#0f1115;--panel:#161a20;--line:#272d36;--fg:#e9ecf1;--mute:#8b94a3;--accent:#8ab4f8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{height:100%;direction:ltr;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px;padding:12px 16px}
+.wrap.wide{grid-template-columns:minmax(0,60%) minmax(0,1fr)}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+#phone{position:absolute;left:50%;top:50%;translate:-50% -50%;width:376px;height:796px;padding:8px;border-radius:60px;background:linear-gradient(145deg,#fff,#cfcfcc 45%,#f6f6f4);box-shadow:0 18px 40px #000a,0 0 70px #ffffff0d;transition:transform .5s}
+#phone.shake{animation:sh .12s 5}@keyframes sh{25%{margin-left:-6px}75%{margin-left:6px}}
+.side{position:absolute;border:0;padding:0;width:6px;background:linear-gradient(90deg,#8d8d8a,#eee,#a5a5a2);border-radius:4px}
+.side::after{content:"";position:absolute;inset:-4px -11px}.side:active{transform:scaleX(.5)}
+#screen{position:relative;width:360px;height:780px;border-radius:52px;overflow:hidden;background:#000}
+/* logical device is 360x780 dp so the Flutter app lays out like a real phone */
+#app{position:absolute;left:50%;top:50%;width:360px;height:780px;transform:translate(-50%,-50%);overflow:hidden;background:#000}
+#app.land{width:780px;height:360px;transform:translate(-50%,-50%) rotate(90deg)}
+#app iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.island{position:absolute;top:19px;left:50%;translate:-50% 0;width:96px;height:28px;border-radius:20px;background:#000;z-index:30;pointer-events:none}
+.status{position:absolute;inset:0 0 auto;height:44px;padding:14px 28px 0;display:flex;justify-content:space-between;font:600 13px ui-monospace,monospace;z-index:8;pointer-events:none}
+.layer{position:absolute;inset:0;z-index:5}
+.launcher{background:linear-gradient(160deg,#35507a,#1b2236 60%,#3a2b4a);display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:22px 8px;padding:80px 18px}
+.land .launcher{grid-template-columns:repeat(8,1fr)}
+.launcher>*{display:grid;justify-items:center;gap:6px;font-size:11px;background:none;border:0;padding:0;color:#fff;direction:ltr}
+.launcher i,.launcher img{width:60px;height:60px;border-radius:15px;background:#ffffff26;object-fit:cover}
+.native{display:grid;place-items:center}.native img{width:120px;max-width:50%}
+.homebar{position:absolute;bottom:4px;left:50%;translate:-50% 0;width:130px;height:14px;border:0;background:none;z-index:25;padding:0}.homebar::after{content:"";display:block;height:5px;border-radius:5px;background:#888}
+.off{position:absolute;inset:0;background:#000;z-index:28;border:0}
+.veil{position:absolute;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:30px}
+.dialog{background:#fff;color:#111;border-radius:22px;padding:20px;text-align:center;display:grid;gap:12px;justify-items:center;width:100%;max-width:280px}
+.dialog button{border:0;border-radius:12px;padding:8px 22px;color:#111;background:#e8e8ec;font-weight:700}
+.banner{position:absolute;top:54px;left:10px;right:10px;z-index:22;background:#222e;color:#fff;border:0;border-radius:20px;padding:12px 16px;text-align:start;animation:drop .35s}@keyframes drop{from{transform:translateY(-100px)}}
+.hud{position:absolute;z-index:24;left:50%;top:60px;translate:-50% 0;background:#111e;color:#fff;border-radius:20px;padding:8px 18px;white-space:nowrap}
+.meter{width:120px;height:5px;background:#fff3;border-radius:4px;direction:ltr}.meter b{display:block;height:100%;background:#fff;border-radius:4px}
+aside{direction:rtl;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+header{padding:14px 20px 0}h1{font-size:24px;font-weight:900;margin:0}header p{margin:0;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:4px;padding:10px 16px;border-bottom:1px solid var(--line)}.tabs button{flex:1;border:0;background:none;color:var(--mute);border-radius:10px;padding:7px;font-weight:700}.tabs button.on{background:var(--accent);color:#0f1115}
+#slides{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:12px 20px 20px}
+h2{font-size:12px;color:var(--mute);margin:14px 0 8px}h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.ic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#ffffff08;display:grid;place-items:center;padding:0}
+.chip{border:1px solid var(--line);background:#ffffff08;border-radius:30px;padding:7px 14px;font-size:13px;color:var(--fg);text-decoration:none}
+.ic:hover,.chip:hover{border-color:var(--accent)}.ic.on,.chip.on{background:var(--accent);color:#0f1115;border-color:var(--accent)}
+.note{color:var(--mute);font-size:12px;line-height:1.8}
+#qr{width:190px;max-width:100%;line-height:0}#qr svg{width:100%;height:auto}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.linkchip{max-width:100%;overflow-wrap:anywhere;word-break:break-word;text-align:left}
+#modal{position:fixed;inset:0;background:#000d;z-index:50;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px}#modal img,#modal video{max-height:75vh;max-width:90vw;border-radius:12px}
+@media(max-width:760px){.wrap,.wrap.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:58% minmax(0,1fr);gap:8px}header{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="stage"><div id="phone">
+    <button class="side" style="left:-5px;top:135px;height:34px" data-a="silent" aria-label="صامت"></button>
+    <button class="side" style="left:-5px;top:200px;height:66px" data-a="up" aria-label="رفع الصوت"></button>
+    <button class="side" style="left:-5px;top:282px;height:66px" data-a="down" aria-label="خفض الصوت"></button>
+    <button class="side" style="right:-5px;top:222px;height:104px" data-a="lock" aria-label="قفل"></button>
+    <div id="screen"><div id="app"></div><div class="island"></div></div>
+  </div></div>
+  <aside>
+    <header><h1 id="name"></h1><p id="tag"></p></header>
+    <nav class="tabs"></nav>
+    <div id="slides"></div>
+  </aside>
+</div>
+<div id="modal" hidden></div>
+<script>
+const C = __CONFIG__;
+if (location.protocol === 'file:') {
+  document.body.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#17181c;color:#f3f4f6;font-family:Cairo,system-ui,sans-serif;text-align:center"><div style="max-width:560px"><h1 style="margin:0 0 10px;font-size:28px">\u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0645\u062d\u062a\u0627\u062c\u0629 \u0633\u064a\u0631\u0641\u0631 \u0645\u062d\u0644\u064a</h1><p style="margin:0;color:#a7acb4;line-height:1.9">\u0641\u062a\u062d \u0627\u0644\u0645\u0644\u0641 \u0645\u0628\u0627\u0634\u0631\u0629 (<code style="background:#ffffff14;padding:2px 6px;border-radius:6px">file://</code>) \u064a\u0645\u0646\u0639 Flutter web \u0645\u0646 \u0627\u0644\u062a\u062d\u0645\u064a\u0644\u060c \u0639\u0634\u0627\u0646 \u0643\u062f\u0647 \u0628\u062a\u0642\u0641 \u0639\u0644\u0649 \u0627\u0644\u0633\u0628\u0644\u0627\u0634.</p><p style="margin:14px 0 6px;color:#a7acb4">\u0634\u063a\u0651\u0644 \u0627\u0644\u0623\u0645\u0631 \u062f\u0647 \u062b\u0645 \u0627\u0641\u062a\u062d \u0627\u0644\u0631\u0627\u0628\u0637:</p><code style="display:block;direction:ltr;background:#0f1115;padding:12px;border-radius:12px;margin:0 0 14px;color:#fff;overflow-wrap:anywhere">python -m http.server 8080 -d &lt;publish_dir&gt;</code><a style="color:#f9bc7a" href="http://localhost:8080/">http://localhost:8080/</a></div></div>';
+  throw new Error('file:// preview is not supported; serve over HTTP');
+}
+
+const $ = s => document.querySelector(s), app = $('#app'), phone = $('#phone');
+const S = {running:false, ready:false, screen:null, state:null, land:false, dark:false, lang:(C.languages||[])[0]||'ar', role:(C.roles||[{}])[0].id, locked:false, silent:false, vol:6, touring:false};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const P = {home:'M3 11l9-8 9 8M5 10v10h14V10',restart:'M7 5l12 7-12 7z',rotate:'M20 12a8 8 0 11-3-6.2M17 2v4h-4',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',mute:'M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6',full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',shot:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',rec:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 10a2 2 0 100 4 2 2 0 000-4z'};
+const btn = (a,label,icon,on) => `<button class="ic${on?' on':''}" data-a="${a}" title="${label}" aria-label="${label}"><svg class="i" viewBox="0 0 24 24"><path d="${P[icon]}"/></svg></button>`;
+const chip = (a,v,label,on) => `<button class="chip${on?' on':''}" data-a="${a}" data-v="${esc(v)}">${esc(label)}</button>`;
+const group = (title,html) => html ? `<h2>${title}</h2><div class="row">${html}</div>` : '';
+
+let iframe, timers = [], rec;
+const later = (f,t) => timers.push(setTimeout(f,t));
+const stopTour = () => { timers.forEach(clearTimeout); timers = []; S.touring = false; };
+let linked = false, queue = [];   // commands wait until the Flutter app says it is ready
+const send = (type, extra={}) => { const m = {source:'preview-shell', type, ...extra}; linked ? iframe.contentWindow.postMessage(m, location.origin) : queue.push(m); };
+
+function layer(cls, html='', style='') { const d = document.createElement('div'); d.className = 'layer ' + cls; d.innerHTML = html; d.style.cssText = style; app.appendChild(d); return d; }
+function insets() { send('insets', {top: S.land ? 0 : 44, bottom: S.land ? 14 : 24}); }
+function statusBar() {
+  app.querySelector('.status')?.remove();
+  const sc = (C.screens||[]).find(x => x.id === S.screen) || {};
+  const st = !S.running ? {color:'#ffffff'} : !S.ready ? (C.nativeSplash?.statusBar || {}) : (sc.statusBar || C.statusBar || {});
+  if (st.hidden || S.land) return;
+  const dark = S.running && S.dark && st.darkColor;
+  const d = document.createElement('div'); d.className = 'status';
+  d.style.color = (dark ? st.darkColor : st.color) || '#000000';
+  d.style.background = S.running ? ((S.dark && st.darkBackground) || st.background || 'transparent') : 'transparent';
+  d.innerHTML = `<span>${new Date().toTimeString().slice(0,5)}</span><span>${S.silent?'🔕 ':''}▮▮▮ 84%</span>`;
+  app.appendChild(d);
+}
+function launcher() {
+  app.querySelector('.launcher')?.remove();
+  const icon = C.iconData ? `<img src="${C.iconData}" alt="">` : '<i></i>';
+  layer('launcher', `<button data-a="launch">${icon}${esc(C.appLabel || C.name)}</button>` + ['Mail','Photos','Maps','Clock','Notes','Music','Files'].map(n => `<span><i></i>${n}</span>`).join(''));
+}
+function home() { stopTour(); if (!app.querySelector('.launcher')) launcher(); S.running = false; statusBar(); panel(); }
+function launch() {
+  app.querySelector('.launcher')?.remove(); S.running = true;
+  if (iframe) { statusBar(); panel(); return; }   // resume, like a real background app
+  S.ready = false;
+  const n = C.nativeSplash || {};
+  layer('native', n.imageData ? `<img src="${n.imageData}" alt="">` : '', `background:${n.color || '#fff'}`);
+  iframe = document.createElement('iframe'); iframe.src = 'app/index.html'; iframe.title = C.name; app.prepend(iframe);
+  statusBar(); panel();
+}
+function restart() { iframe?.remove(); iframe = null; linked = false; queue = []; app.innerHTML = ''; Object.assign(S, {ready:false, screen:null, state:null, locked:false, lang:(C.languages||[])[0]||'ar', role:(C.roles||[{}])[0].id}); chrome(); launch(); }
+function chrome() { const h = document.createElement('button'); h.className = 'homebar'; h.dataset.a = 'home'; h.setAttribute('aria-label','الرئيسية'); app.appendChild(h); }
+
+addEventListener('message', e => {
+  if (!iframe || e.source !== iframe.contentWindow || e.origin !== location.origin || e.data?.source !== 'preview-app') return;
+  const m = e.data;
+  if (m.type === 'ready') {
+    linked = true; insets(); send('theme', {dark:S.dark}); queue.splice(0).forEach(q => iframe.contentWindow.postMessage(q, location.origin));
+    setTimeout(() => { S.ready = true; app.querySelector('.native')?.remove(); statusBar(); }, C.nativeSplash?.minMs ?? 600);
+  }
+  if (m.type === 'screen') { S.screen = m.id; S.state = null; statusBar(); panel(); }
+  if (m.type === 'ask') ask(m.id, m.kind);
+});
+
+function veil(html) { app.querySelector('.veil')?.remove(); const d = document.createElement('div'); d.className = 'veil'; d.innerHTML = `<div class="dialog">${html}</div>`; app.appendChild(d); return d; }
+function ask(id, kind) {
+  const p = (C.permissions||[]).find(x => x.id === kind) || {title: kind};
+  const bio = p.type === 'biometric';
+  const d = veil(`<b>${esc(p.title)}</b>${p.body ? `<small>${esc(p.body)}</small>` : ''}<div><button data-ok="1">${esc(p.allow || (bio?'المس المستشعر':'سماح'))}</button> <button data-ok="0">${esc(p.deny || (bio?'إلغاء':'رفض'))}</button></div>`);
+  d.querySelectorAll('button').forEach(b => b.onclick = () => { d.remove(); send('answer', {id, ok: b.dataset.ok === '1'}); });
+}
+function hud(html) { app.querySelector('.hud')?.remove(); const d = document.createElement('div'); d.className = 'hud'; d.innerHTML = html; app.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function notify(id) {
+  const n = C.notifications.find(x => x.id === id); if (!n) return;
+  if (S.locked) lock();
+  app.querySelector('.banner')?.remove();
+  const b = document.createElement('button'); b.className = 'banner'; b.innerHTML = `<b>${esc(n.title)}</b><br>${esc(n.body)}`;
+  b.onclick = () => { b.remove(); launch(); send('notification', {id}); };
+  app.appendChild(b); setTimeout(() => b.remove(), 5000);
+  if (n.vibrate !== false) { phone.classList.remove('shake'); void phone.offsetWidth; phone.classList.add('shake'); navigator.vibrate?.(200); }
+  if (!S.silent && S.vol && n.sound !== false) { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); g.gain.value = S.vol/80; o.frequency.value = 880; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .18); o.onended = () => c.close(); }
+}
+function lock() {
+  S.locked = !S.locked; app.querySelector('.off')?.remove();
+  if (S.locked) { const b = document.createElement('button'); b.className = 'off'; b.dataset.a = 'lock'; b.setAttribute('aria-label','فتح القفل'); app.appendChild(b); }
+  panel();
+}
+function fit() {
+  const s = $('#stage'), k = Math.min(s.clientWidth/(S.land?800:390), s.clientHeight/(S.land?390:800), 1.3) * .98;
+  phone.style.transform = `rotate(${S.land?-90:0}deg) scale(${k})`;
+}
+function rotate() { S.land = !S.land; app.classList.toggle('land', S.land); $('.wrap').classList.toggle('wide', S.land); insets(); statusBar(); fit(); panel(); }
+
+function tour() {
+  if (S.touring) { stopTour(); panel(); return; }
+  restart(); S.touring = true; panel(); let at = 2000;
+  (C.tour||[]).forEach(step => { later(() => ACTIONS[step.do]?.(step.value), at); at += step.wait ?? 2000; });
+  later(() => { S.touring = false; panel(); }, at);
+}
+
+// Real pixels of the running app: capture the tab, cropped to the phone.
+async function capture() {
+  const stream = await navigator.mediaDevices.getDisplayMedia({video:true, preferCurrentTab:true});
+  const track = stream.getVideoTracks()[0];
+  if (window.CropTarget && track.cropTo) await track.cropTo(await CropTarget.fromElement($('#stage'))).catch(() => {});
+  return stream;
+}
+function modal(html) { const m = $('#modal'); m.innerHTML = html + '<button class="chip" data-a="close">إغلاق</button>'; m.hidden = false; }
+const noCapture = () => modal('<p>التصوير متاح على Chrome أو Edge على الكمبيوتر.</p>');
+async function shot() {
+  try {
+    const stream = await capture(), v = document.createElement('video'); v.muted = true; v.srcObject = stream; await v.play();
+    await new Promise(r => setTimeout(r, 500));
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+    stream.getTracks().forEach(t => t.stop());
+    const u = c.toDataURL(); modal(`<img src="${u}" alt="صورة التطبيق"><a class="chip" download="app-screen.png" href="${u}">حمّل الصورة</a>`);
+  } catch { noCapture(); }
+}
+async function record() {
+  if (rec) { rec.stop(); return; }
+  try {
+    const stream = await capture(), chunks = [];
+    rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); rec = null; const u = URL.createObjectURL(new Blob(chunks, {type:'video/webm'})); modal(`<video controls src="${u}"></video><a class="chip" download="app-demo.webm" href="${u}">حمّل الفيديو</a>`); panel(); };
+    stream.getVideoTracks()[0].onended = () => rec?.stop();
+    rec.start(); panel();
+  } catch { noCapture(); }
+}
+
+const realUrl = u => /^https:\/\//.test(u || '') && !String(u).includes('USER') && !String(u).includes('/REPO');
+const ACTIONS = {
+  home, launch, restart, rotate, lock, shot, record, tour,
+  silent: () => { S.silent = !S.silent; statusBar(); panel(); },
+  up: () => volume(1), down: () => volume(-1),
+  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(),
+  close: () => $('#modal').hidden = true,
+  go: id => { launch(); send('go', {route:id}); },
+  theme: () => { S.dark = !S.dark; send('theme', {dark:S.dark}); statusBar(); panel(); },
+  lang: v => { S.lang = v; send('lang', {code:v}); panel(); },
+  role: v => { S.role = v; send('role', {id:v}); panel(); },
+  state: v => { S.state = v || null; send('state', {value:S.state}); panel(); },
+  notify,
+  quickLogin: () => { launch(); send('quickLogin'); },
+  copyLink: async () => {
+    const u = realUrl(C.previewUrl) ? C.previewUrl : '';
+    if (!u) return;
+    try { await navigator.clipboard.writeText(u); toast('\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637'); }
+    catch { window.prompt('\u0627\u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637:', u); }
+  },
+  wait: () => {}
+};
+function volume(d) { S.vol = Math.max(0, Math.min(10, S.vol + d)); if (!S.locked) hud(`<div class="meter"><b style="width:${S.vol*10}%"></b></div>`); }
+
+const TABS = [['control','التحكم'], ['screens','الشاشات'], ['try','تجارب'], ['project','المشروع']];
+const STATE_NAMES = {loading:'تحميل', empty:'فارغة', error:'خطأ', offline:'بدون إنترنت'};
+function panel() {
+  const sc = (C.screens||[]).find(x => x.id === S.screen);
+  $('#s-control').innerHTML =
+    group('الجهاز', btn('home','رئيسية الهاتف','home') + btn('restart','تشغيل من الأول','restart') + (C.rotate ? btn('rotate','تدوير الشاشة','rotate',S.land) : '') + btn('lock','قفل / فتح','lock',S.locked) + btn('silent','صامت','mute',S.silent) + btn('full','ملء الشاشة','full') + btn('shot','حفظ صورة','shot') + btn('record','تسجيل فيديو','rec',!!rec)) +
+    group('العرض', (C.tour?.length ? chip('tour','',S.touring?'إيقاف الجولة':'جولة تلقائية',S.touring) : '') + (C.darkMode ? chip('theme','',S.dark?'الوضع الفاتح':'الوضع الغامق') : '')) +
+    group('اللغة', (C.languages||[]).length > 1 ? C.languages.map(l => chip('lang',l,(C.languageNames||{})[l] || l,S.lang===l)).join('') : '') +
+    group('نوع المستخدم', (C.roles||[]).length > 1 ? C.roles.map(r => chip('role',r.id,r.title,S.role===r.id)).join('') : '');
+  $('#s-screens').innerHTML =
+    group('انتقل لأي شاشة', (C.screens||[]).filter(x => x.go !== false).map(x => chip('go',x.id,x.title,S.screen===x.id)).join('')) +
+    group('حالات الشاشة الحالية', sc?.states?.length ? chip('state','','عادية',!S.state) + sc.states.map(k => chip('state',k,STATE_NAMES[k]||k,S.state===k)).join('') : '');
+  $('#s-try').innerHTML =
+    group('الإشعارات', (C.notifications||[]).map(n => chip('notify',n.id,n.title)).join('')) +
+    group('تسجيل الدخول', C.quickLogin ? chip('quickLogin','','دخول تجريبي بضغطة') : '');
+  document.querySelector('[data-tab=try]').hidden = $('#s-try').hidden = !$('#s-try').innerHTML;
+}
+TABS.forEach(([id,title]) => {
+  $('#slides').insertAdjacentHTML('beforeend', `<section class="slide" id="s-${id}"></section>`);
+  const b = document.createElement('button'); b.textContent = title; b.dataset.tab = id;
+  b.onclick = () => $('#s-'+id).scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'});
+  $('.tabs').appendChild(b);
+});
+const mark = () => { const visible = [...$('#slides').children].filter(x => !x.hidden); const cur = visible[Math.round(Math.abs($('#slides').scrollLeft) / ($('#slides').clientWidth || 1))]; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', cur?.id === 's-'+b.dataset.tab)); };
+$('#slides').addEventListener('scroll', mark);
+document.title = C.name; $('#name').textContent = C.name; $('#tag').textContent = C.tagline || '';
+const previewUrl = realUrl(C.previewUrl) ? C.previewUrl : '';
+$('#s-project').innerHTML =
+  (C.role ? `<h2>دوري في المشروع</h2><p class="note">${esc(C.role)}</p>` : '') +
+  group('التقنيات', (C.tech||[]).map(t => `<span class="chip">${esc(t)}</span>`).join('')) +
+  group('الروابط', (C.links||[]).filter(l => /^https:\/\//.test(l.url)).map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join('')) +
+  (previewUrl ? `<h2>\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629</h2><div class="linkrow"><a class="chip linkchip" href="${esc(previewUrl)}" target="_blank" rel="noopener" dir="ltr">${esc(previewUrl)}</a><button class="chip" data-a="copyLink">\u0627\u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637</button></div>` : '') +
+  (C.qrSvg ? `<h2>\u0627\u0641\u062a\u062d\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644</h2><div id="qr">${C.qrSvg}</div><p class="note">\u0627\u0645\u0633\u062d \u0627\u0644\u0640 QR \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0631\u0627\u0628\u0637 \u0641\u0648\u0642.</p>` : '');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (S.touring && !['tour','up','down','full','close','record','shot'].includes(a)) stopTour();
+  ACTIONS[a]?.(b.dataset.v);
+});
+chrome(); launcher(); statusBar(); panel(); mark();
+new ResizeObserver(fit).observe($('#stage'));
+</script>
+</body>
+</html>

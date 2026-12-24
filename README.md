@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <a href="https://github.com/Korya0/ico_story_app">
     <img src="https://img.shields.io/github/forks/Korya0/ico_story_app" alt="forks" />
   </a>
@@ -10,103 +10,126 @@
   </a>
 </p>
 
-<!-- Typing Logo -->
-<img src="https://readme-typing-svg.herokuapp.com/?font=Inter&weight=800&size=50&center=true&vCenter=true&width=500&height=100&duration=4000&lines=ICO+STORIES+APP"/>
-
-
-<!-- Links Section -->
 <p align="center">
-<a href="https://mostaql.com/u/Korya/reviews/9118016">
-  <img src="https://img.shields.io/badge/⭐_Client_Review-0077B5?style=for-the-badge" alt="Client Review"/>
-</a>
-<a href="https://www.linkedin.com/in/mahmoudk25/">
-  <img src="https://img.shields.io/badge/💬_LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-</a>
+  <img src="https://readme-typing-svg.herokuapp.com/?font=Inter&weight=800&size=50&center=true&vCenter=true&width=500&height=100&duration=4000&lines=ICO+STORIES+APP" alt="ICO Stories App" />
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/mahmoudk25/">
+    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
 </p>
 
 ---
 
-## 📸 App Preview
+## App Preview
 
 <div align="center">
 
-<img src="screenshots/ico_bannar.jpg" width="100%" alt="App Banner" />
+<img src="readme_assets/ico_bannar.jpg" width="100%" alt="App Banner" />
 
 <br/>
 <br/>
 
 | | | |
 |:---:|:---:|:---:|
-| <img src="screenshots/ico_1.png" width="200"/> | <img src="screenshots/ico_2.png" width="200"/> | <img src="screenshots/ico_3.png" width="200"/> |
+| <img src="readme_assets/ico_1.png" width="200" alt="Screenshot 1"/> | <img src="readme_assets/ico_2.png" width="200" alt="Screenshot 2"/> | <img src="readme_assets/ico_3.png" width="200" alt="Screenshot 3"/> |
 
 </div>
 
 ---
 
-## 🚀 المميزات الرئيسية (Key Features)
+## Overview
+
+**ICO Stories** is a Flutter mobile app that provides Arabic educational stories for children in a simple, kid-friendly reading experience. The app bundles local story content (PDF pages, audio, and cover images) and organizes it into clear categories so children can browse, read, and listen with ease.
+
+> Note: This repository contains a sample/demo content set (not the full production library of stories, audio, or images).
+
+## Key Features
 
 <details>
-<summary><b>📚 مكتبة قصص تعليمية</b></summary>
+<summary><b>📚 Educational Story Library</b></summary>
 <br>
 
-- **مكتبة قصص متنوعة**: مجموعة من القصص التعليمية للأطفال منظمة حسب الفئات.
-- **قصص بأكثر من فورمات**: دعم ملفات PDF والصور لتقديم تجربة قراءة متكاملة.
-- **تصنيف ذكي**: نظام لتصنيف القصص وتوزيعها بشكل منظم يسهل على الطفل الاختيار.
+- Browse stories across 3 categories: **Character Stories**, **Educational/Values Stories**, and **Prophetic Biography (Sirah)**.
+- Stories are organized by category for easy discovery.
 
 </details>
 
 <details>
-<summary><b>🎧 تفاعل صوتي</b></summary>
+<summary><b>📖 PDF Story Reader</b></summary>
 <br>
 
-- **قصص مسموعة**: إمكانية تشغيل الأصوات المرافقة لكل قصة لتعزيز تجربة الاستماع.
-- **التحكم في الصوت**: تحكم كامل في تشغيل وإيقاف الصوت أثناء القراءة.
+- Read stories inside the app using a page-flip PDF reader.
+- Clean reading layout focused on the story content.
 
 </details>
 
 <details>
-<summary><b>🎨 واجهة مستخدم مخصصة</b></summary>
+<summary><b>🎧 Audio Playback</b></summary>
 <br>
 
-- **تصميم جذاب للأطفال**: واجهة مستخدم مصممة بعناية لتناسب الأطفال وتجذبهم.
-- **دعم اللغة العربية**: واجهة مستخدم عربية بالكامل مصممة بعناية لتناسب الثقافة المحلية.
-- **حركات انسيابية**: انتقالات وحركات سلاسة تجعل تجربة الاستخدام ممتعة.
+- Listen to story audio/nasheed where available.
+- In-reader audio controls (play/pause, seek, and progress).
 
 </details>
 
 <details>
-<summary><b>⚙️ تحكم كامل في الإعدادات</b></summary>
+<summary><b>✨ Onboarding & Arabic UI</b></summary>
 <br>
 
-- **قائمة القصص**: عرض منظم للقصص المتاحة مع إمكانية التصفح بسهولة.
-- **شاشة القارئ**: شاشة قراءة مخصصة مع دعم PDF والتنقل بين الصفحات.
+- Simple onboarding flow that introduces the app before entering the home screen.
+- Arabic-first interface with RTL layout.
+- Responsive UI with smooth animations.
 
 </details>
 
----
+<details>
+<summary><b>📦 Local Bundled Content</b></summary>
+<br>
 
-## 🛠️ Tech Stack
+- PDFs, audio files, and cover images are bundled as local assets.
+- Works as a straightforward offline reading/listening experience for the included sample content.
 
-<hr style="height:1px;border:none;color:#333;background-color:#333;" />
+</details>
 
-- **Framework**: `Flutter`
-- **Architecture**: `Clean Architecture`
-- **State Management**: `BLoC / Cubit`
-- **Navigation**: `GoRouter`
-- **PDF Viewing**: `pdfx / flutter_pdfview`
-- **Audio**: `audioplayers / just_audio`
-- **Animations**: `animate_do`
-- **Utilities**: `logger`, `shared_preferences`, `url_launcher`
+## App Flow
 
----
+- **Onboarding**: Introduces the app and saves onboarding completion locally.
+- **Home**: Displays story categories and quick social links.
+- **Stories List**: Shows the stories available in the selected category.
+- **Story Reader**: Opens the story PDF; for supported categories, audio controls can be toggled while reading.
 
-## 📅 Roadmap
+## Tech Stack
 
-- [x] Initial Release with Story Categories
-- [x] Audio Playback Support
-- [x] PDF Story Viewer
-- [ ] Unit & UI Testing Implementation
-- [ ] Comprehensive Project Documentation
+- **Framework**: Flutter (Dart)
+- **Architecture**: Feature-first Clean Architecture (`core/` + `features/`)
+- **State Management**: `flutter_bloc` (Cubit)
+- **Dependency Injection**: `get_it`
+- **Navigation**: `go_router`
+- **PDF Viewing**: `pdfx`, `flutter_pdfview`, `page_flip`
+- **Audio**: `audioplayers`, `just_audio`
+- **Local Storage**: `shared_preferences`
+- **UI/Utilities**: `flutter_screenutil`, `flutter_svg`, `animate_do`, `skeletonizer`, `url_launcher`, `logger`
+
+## Project Structure (High Level)
+
+```text
+lib/
+  core/        # shared constants, DI, router, services, styles, utils, widgets
+  features/
+    onboarding/
+    home/      # categories, stories list, story reader, audio cubit
+assets/
+  audio/       # story audio (sample)
+  pdf/         # story PDFs (sample)
+  images/      # covers, labels, onboarding, app images
+```
+
+## Notes
+
+- The app currently uses bundled local data sources for categories and stories.
+- Some source text/assets may be sample content used for demonstration.
 
 ---
 

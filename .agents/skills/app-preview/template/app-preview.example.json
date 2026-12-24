@@ -1,0 +1,38 @@
+{
+  "name": "Project name",
+  "slug": "project-slug",
+  "confidential": false,
+  "publishDir": "../app-previews",
+  "appLabel": "Launcher label",
+  "tagline": "One line about the app",
+  "role": "What I did in this project",
+  "tech": ["Flutter", "Bloc"],
+  "links": [{ "title": "GitHub", "url": "https://github.com/USER/REPO" }],
+  "previewUrl": "https://USER.github.io/app-previews/project-slug/",
+  "icon": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+  "nativeSplash": { "color": "#FFFFFF", "image": "assets/splash.png", "statusBar": { "color": "#000000" } },
+  "statusBar": { "color": "#000000", "darkColor": "#FFFFFF" },
+  "rotate": false,
+  "darkMode": true,
+  "languages": ["ar", "en"],
+  "languageNames": { "ar": "عربي", "en": "English" },
+  "roles": [{ "id": "user", "title": "عميل" }, { "id": "admin", "title": "أدمن" }],
+  "quickLogin": true,
+  "screens": [
+    { "id": "/login", "title": "تسجيل الدخول", "states": ["loading", "error"] },
+    { "id": "/home", "title": "الرئيسية", "states": ["loading", "empty", "error", "offline"],
+      "statusBar": { "color": "#FFFFFF", "background": "#0F766E" } },
+    { "id": "/viewer", "title": "عرض الصورة", "go": false, "statusBar": { "hidden": true } }
+  ],
+  "permissions": [
+    { "id": "camera", "title": "Allow the app to use the camera?" },
+    { "id": "biometric", "type": "biometric", "title": "Confirm your fingerprint" }
+  ],
+  "notifications": [
+    { "id": "offer", "title": "عرض جديد", "body": "خصم 20%", "vibrate": true, "sound": true }
+  ],
+  "tour": [
+    { "do": "quickLogin", "wait": 3000 },
+    { "do": "go", "value": "/home", "wait": 3000 }
+  ]
+}

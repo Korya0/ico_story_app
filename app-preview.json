@@ -1,0 +1,96 @@
+{
+  "name": "ICO Stories App",
+  "slug": "ico-stories-app",
+  "tagline": "Arabic educational stories for kids (sample demo)",
+  "icon": "assets/images/app/ico_appstore.png",
+  "projectDir": ".",
+  "entry": "lib/main_demo.dart",
+  "baseHref": "/ico-stories-app/",
+  "splash": {
+    "asset": "assets/images/app/ico_logo.png",
+    "background": "#FFFFFF"
+  },
+  "darkMode": false,
+  "keyboard": true,
+  "defaultOrientation": "portrait",
+  "orientations": [
+    "portrait"
+  ],
+  "languages": [
+    "ar"
+  ],
+  "roles": [],
+  "statusBar": {
+    "light": {
+      "bg": "#FFFFFF",
+      "iconBrightness": "dark"
+    }
+  },
+  "screens": [
+    {
+      "id": "/onboarding",
+      "title": "Onboarding",
+      "go": true
+    },
+    {
+      "id": "/home",
+      "title": "Home",
+      "go": true
+    },
+    {
+      "id": "/storiesList",
+      "title": "Stories List",
+      "go": true
+    },
+    {
+      "id": "/storyReader",
+      "title": "Story Reader",
+      "go": true
+    }
+  ],
+  "initialScreen": "/onboarding",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/Korya0/ico_story_app"
+    }
+  ],
+  "tech": [
+    "Flutter",
+    "BLoC/Cubit",
+    "GoRouter",
+    "PDF",
+    "Audio"
+  ],
+  "role": "Flutter Developer",
+  "languageNames": {
+    "ar": "العربية"
+  },
+  "rotate": false,
+  "quickLogin": false,
+  "notifications": [],
+  "permissions": [],
+  "tour": [
+    {
+      "do": "go",
+      "value": "/onboarding",
+      "wait": 2500
+    },
+    {
+      "do": "go",
+      "value": "/home",
+      "wait": 2500
+    },
+    {
+      "do": "go",
+      "value": "/storiesList",
+      "wait": 2500
+    },
+    {
+      "do": "go",
+      "value": "/storyReader",
+      "wait": 2500
+    }
+  ],
+  "previewUrl": "https://korya0.github.io/app-previews/ico-stories-app/"
+}

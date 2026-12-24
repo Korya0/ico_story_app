@@ -17,6 +17,9 @@ analyzer:
     - "**/generated/**"
     - "lib/core/constants/generated/**"
     - "lib/core/networking/firebase/**"
+    - build/**
+    - android/**
+    - web/**
 
 
 linter:
