@@ -1,96 +1,33 @@
 {
   "name": "ICO Stories App",
   "slug": "ico-stories-app",
-  "tagline": "Arabic educational stories for kids (sample demo)",
-  "icon": "assets/images/app/ico_appstore.png",
-  "projectDir": ".",
-  "entry": "lib/main_demo.dart",
-  "baseHref": "/ico-stories-app/",
-  "splash": {
-    "asset": "assets/images/app/ico_logo.png",
-    "background": "#FFFFFF"
-  },
-  "darkMode": false,
-  "keyboard": true,
-  "defaultOrientation": "portrait",
-  "orientations": [
-    "portrait"
-  ],
-  "languages": [
-    "ar"
-  ],
-  "roles": [],
-  "statusBar": {
-    "light": {
-      "bg": "#FFFFFF",
-      "iconBrightness": "dark"
-    }
-  },
-  "screens": [
-    {
-      "id": "/onboarding",
-      "title": "Onboarding",
-      "go": true
-    },
-    {
-      "id": "/home",
-      "title": "Home",
-      "go": true
-    },
-    {
-      "id": "/storiesList",
-      "title": "Stories List",
-      "go": true
-    },
-    {
-      "id": "/storyReader",
-      "title": "Story Reader",
-      "go": true
-    }
-  ],
-  "initialScreen": "/onboarding",
-  "links": [
-    {
-      "title": "GitHub",
-      "url": "https://github.com/Korya0/ico_story_app"
-    }
-  ],
-  "tech": [
-    "Flutter",
-    "BLoC/Cubit",
-    "GoRouter",
-    "PDF",
-    "Audio"
-  ],
+  "confidential": false,
+  "publishDir": "../app-previews",
+  "appLabel": "ICO Stories",
+  "tagline": "قصص تعليمية وتربوية للأطفال باللغة العربية مع قراءة PDF واستماع صوتي",
   "role": "Flutter Developer",
-  "languageNames": {
-    "ar": "العربية"
-  },
-  "rotate": false,
-  "quickLogin": false,
-  "notifications": [],
-  "permissions": [],
-  "tour": [
-    {
-      "do": "go",
-      "value": "/onboarding",
-      "wait": 2500
-    },
-    {
-      "do": "go",
-      "value": "/home",
-      "wait": 2500
-    },
-    {
-      "do": "go",
-      "value": "/storiesList",
-      "wait": 2500
-    },
-    {
-      "do": "go",
-      "value": "/storyReader",
-      "wait": 2500
-    }
+  "tech": ["Flutter", "Bloc / Cubit", "GoRouter", "GetIt", "pdfx", "audioplayers"],
+  "links": [
+    { "title": "GitHub", "url": "https://github.com/Korya0/ico_story_app" },
+    { "title": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoudk25/" }
   ],
-  "previewUrl": "https://korya0.github.io/app-previews/ico-stories-app/"
+  "previewUrl": "https://korya0.github.io/app-previews/ico-stories-app/",
+  "icon": "assets/images/app/ico_appstore.png",
+  "statusBar": { "color": "#FFFFFF", "background": "#314973" },
+  "rotate": false,
+  "darkMode": false,
+  "languages": ["ar"],
+  "languageNames": { "ar": "عربي" },
+  "screens": [
+    { "id": "/onboarding", "title": "التعريف بالتطبيق" },
+    { "id": "/home", "title": "الرئيسية" },
+    { "id": "/storiesList", "title": "قائمة القصص" },
+    { "id": "/storyReader", "title": "قارئ القصة", "statusBar": { "hidden": true } }
+  ],
+  "tour": [
+    { "do": "go", "value": "/onboarding", "wait": 2500 },
+    { "do": "go", "value": "/home", "wait": 2500 },
+    { "do": "go", "value": "/storiesList", "wait": 2500 },
+    { "do": "go", "value": "/storyReader", "wait": 3000 }
+  ]
 }

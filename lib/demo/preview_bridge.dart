@@ -1,4 +1,5 @@
-﻿// Demo-only. Copy to lib/demo/preview_bridge.dart. Imported only by lib/main_demo.dart and demo fakes.
+// ignore_for_file: avoid_positional_boolean_parameters, cast_nullable_to_non_nullable, strict_raw_type, always_put_required_named_parameters_first
+// Demo-only. Copy to lib/demo/preview_bridge.dart. Imported only by lib/main_demo.dart and demo fakes.
 // Needs `web` in pubspec (flutter pub add web).
 import 'dart:async';
 import 'dart:js_interop';
@@ -21,7 +22,6 @@ class PreviewBridge {
   // Wire these in main_demo.dart, only for features the app really has.
   void Function(String route)? onGo;
   void Function(String code)? onLocale;
-  // ignore: avoid_positional_boolean_parameters
   void Function(bool dark)? onTheme;
   void Function(String role)? onRole;
   void Function(String id)? onNotification;
@@ -64,28 +64,28 @@ class PreviewBridge {
   void _handle(Map<Object?, Object?> data) {
     switch (data['type']) {
       case 'go':
-        onGo?.call(data['route']! as String);
+        onGo?.call(data['route'] as String);
       case 'theme':
         final dark = data['dark'] == true;
         brightness.value = dark ? Brightness.dark : Brightness.light;
         onTheme?.call(dark);
       case 'lang':
-        onLocale?.call(data['code']! as String);
+        onLocale?.call(data['code'] as String);
       case 'role':
-        onRole?.call(data['id']! as String);
+        onRole?.call(data['id'] as String);
       case 'state':
         screenState.value = data['value'] as String?;
       case 'notification':
-        onNotification?.call(data['id']! as String);
+        onNotification?.call(data['id'] as String);
       case 'quickLogin':
         onQuickLogin?.call();
       case 'insets':
         insets.value = EdgeInsets.only(
-          top: (data['top']! as num).toDouble(),
-          bottom: (data['bottom']! as num).toDouble(),
+          top: (data['top'] as num).toDouble(),
+          bottom: (data['bottom'] as num).toDouble(),
         );
       case 'answer':
-        _pending.remove((data['id']! as num).toInt())?.complete(data['ok'] == true);
+        _pending.remove((data['id'] as num).toInt())?.complete(data['ok'] == true);
     }
   }
 }
@@ -98,16 +98,16 @@ class PreviewRouteObserver extends NavigatorObserver {
   }
 
   @override
-  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _report(route);
+  void didPush(Route route, Route? previousRoute) => _report(route);
   @override
-  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _report(previousRoute);
+  void didPop(Route route, Route? previousRoute) => _report(previousRoute);
   @override
-  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) => _report(newRoute);
+  void didReplace({Route? newRoute, Route? oldRoute}) => _report(newRoute);
 }
 
 /// Wrap the real root widget: safe areas, system brightness and on-screen keyboard.
 class DemoShell extends StatelessWidget {
-  const DemoShell({required this.child, super.key, this.arabicKeyboard = false});
+  const DemoShell({super.key, required this.child, this.arabicKeyboard = false});
 
   final Widget child;
   final bool arabicKeyboard;

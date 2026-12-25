@@ -15,6 +15,9 @@
 </p>
 
 <p align="center">
+  <a href="https://korya0.github.io/app-previews/ico-stories-app/">
+    <img src="https://img.shields.io/badge/Live_Preview-314973?style=for-the-badge&logo=flutter&logoColor=white" alt="Live Preview"/>
+  </a>
   <a href="https://www.linkedin.com/in/mahmoudk25/">
     <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
   </a>
